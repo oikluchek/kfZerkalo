@@ -1,0 +1,14 @@
+
+name: Network Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check GitHub connection
+        run: |
+          curl -I --connect-timeout 15 https://github.com
+          git ls-remote https://github.com/oikluchek/kfZerkalo.git HEAD
